@@ -1,0 +1,2 @@
+# Authorized sellers of ads in Anthony Clemente's apps (IAB app-ads.txt). AdMob checks this file.
+google.com, pub-6306635993696632, DIRECT, f08c47fec0942fa0
