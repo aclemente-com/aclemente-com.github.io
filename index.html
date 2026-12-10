@@ -4,19 +4,82 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Anthony Clemente – Games</title>
-<meta name="description" content="Games by Anthony Clemente.">
+<meta name="description" content="Relaxing color-sorting puzzle games for iPhone: Harbor Hoist and Gravel Haulers. Free on the App Store.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://aclemente.com/">
+<meta property="og:title" content="Games by Anthony Clemente">
+<meta property="og:description" content="Relaxing color-sorting puzzle games for iPhone: Harbor Hoist and Gravel Haulers. Free on the App Store.">
+<meta property="og:image" content="https://aclemente.com/harborhoist/icon.png">
+<meta name="twitter:card" content="summary">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="wrap">
-<div class="card">
-<h1>Games by Anthony Clemente</h1>
-<p><a href="/gravelhaulers/">Gravel Haulers</a>: send dump trucks around a looping haul road to collect matching colored gravel. Free on the App Store for iPhone.</p>
-<p><a class="button" href="https://apps.apple.com/app/gravel-haulers/id6834474984">Get Gravel Haulers on the App Store</a></p>
-<p><a href="/harborhoist/">Harbor Hoist</a>: run a dockside gantry crane, sort shipping containers by color and load them onto cargo ships. Free on the App Store for iPhone.</p>
-<p><a class="button" href="https://apps.apple.com/app/harbor-hoist/id6835555890">Get Harbor Hoist on the App Store</a></p>
+<h1 class="site-title">Games by Anthony Clemente</h1>
+<p class="site-sub">Relaxing color-sorting puzzles for iPhone. Free to play, no lives, no waiting.</p>
+
+<section class="card game">
+<div class="game-head">
+<img src="/harborhoist/icon.png" alt="" width="64" height="64">
+<div><h2><a href="/harborhoist/">Harbor Hoist</a></h2><div class="by">Sort containers, load ships</div></div>
 </div>
+<p>Run a sunny harbor! Steer a friendly gantry crane, sort colorful shipping containers and load every finished stack onto a waiting cargo ship. 150 puzzles, then endless.</p>
+<div class="slides">
+<button class="arrow prev" type="button" aria-label="Previous screenshots">&lsaquo;</button>
+<div class="track" tabindex="0" aria-label="Harbor Hoist screenshots">
+<img src="/harborhoist/shots/01.jpg" width="552" height="1200" alt="Harbor Hoist home screen: Sort the harbor!">
+<img src="/harborhoist/shots/02.jpg" width="552" height="1200" alt="The crane lifting containers: Tap to lift. Tap to stack." loading="lazy">
+<img src="/harborhoist/shots/03.jpg" width="552" height="1200" alt="A finished stack ready for its ship: Fill a stack, ship it out" loading="lazy">
+<img src="/harborhoist/shots/04.jpg" width="552" height="1200" alt="A tricky level with sealed and heavy containers: 150 puzzles, then endless" loading="lazy">
+<img src="/harborhoist/shots/05.jpg" width="552" height="1200" alt="The Daily Shipment: A new puzzle every day" loading="lazy">
+<img src="/harborhoist/shots/06.jpg" width="552" height="1200" alt="Level complete with three stars: No lives. No waiting. Just play." loading="lazy">
+</div>
+<button class="arrow next" type="button" aria-label="Next screenshots">&rsaquo;</button>
+</div>
+<p><a class="button" href="https://apps.apple.com/app/harbor-hoist/id6835555890">Download on the App Store</a> <a class="more" href="/harborhoist/">More about Harbor Hoist</a></p>
+<p class="muted">Free for iPhone, with optional in-app purchases.</p>
+</section>
+
+<section class="card game">
+<div class="game-head">
+<img src="/gravelhaulers/icon.png" alt="" width="64" height="64">
+<div><h2><a href="/gravelhaulers/">Gravel Haulers</a></h2><div class="by">Sort colors, fill the trucks</div></div>
+</div>
+<p>Send chunky dump trucks around the haul road, scoop colorful gravel and watch every full load tip out at the Dump. 100 handcrafted puzzles, then endless new levels.</p>
+<div class="slides">
+<button class="arrow prev" type="button" aria-label="Previous screenshots">&lsaquo;</button>
+<div class="track" tabindex="0" aria-label="Gravel Haulers screenshots">
+<img src="/gravelhaulers/shots/01.jpg" width="552" height="1200" alt="Gravel Haulers home screen: Haul colorful gravel!">
+<img src="/gravelhaulers/shots/02.jpg" width="552" height="1200" alt="A pizza picture made of gravel: Tap a truck to scoop its color" loading="lazy">
+<img src="/gravelhaulers/shots/03.jpg" width="552" height="1200" alt="A hamburger picture level: 100 handcrafted puzzles" loading="lazy">
+<img src="/gravelhaulers/shots/04.jpg" width="552" height="1200" alt="A city skyline level: Then endless new levels" loading="lazy">
+<img src="/gravelhaulers/shots/05.jpg" width="552" height="1200" alt="A donut level with boulders: Boulders, locks and road work" loading="lazy">
+<img src="/gravelhaulers/shots/06.jpg" width="552" height="1200" alt="Level complete: No lives. No waiting. Just play." loading="lazy">
+</div>
+<button class="arrow next" type="button" aria-label="Next screenshots">&rsaquo;</button>
+</div>
+<p><a class="button" href="https://apps.apple.com/app/gravel-haulers/id6834474984">Download on the App Store</a> <a class="more" href="/gravelhaulers/">More about Gravel Haulers</a></p>
+<p class="muted">Free for iPhone, with optional in-app purchases.</p>
+</section>
+
 <footer>&copy; 2026 Anthony Clemente &middot; Each game has its own Support and Privacy pages.</footer>
 </div>
+<script>
+// Arrow buttons scroll each screenshot strip; swiping works without them.
+document.querySelectorAll('.slides').forEach(function (s) {
+  var track = s.querySelector('.track');
+  var prev = s.querySelector('.prev'), next = s.querySelector('.next');
+  function step(dir) { track.scrollBy({ left: dir * track.clientWidth * 0.9, behavior: 'smooth' }); }
+  function update() {
+    prev.disabled = track.scrollLeft < 4;
+    next.disabled = track.scrollLeft + track.clientWidth > track.scrollWidth - 4;
+  }
+  prev.addEventListener('click', function () { step(-1); });
+  next.addEventListener('click', function () { step(1); });
+  track.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+});
+</script>
 </body>
 </html>
