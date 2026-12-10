@@ -62,4 +62,9 @@ footer { color: var(--ink-soft); font-size: 14px; text-align: center; margin-top
 .arrow.prev { left: 6px; } .arrow.next { right: 6px; }
 .arrow:disabled { opacity: 0; pointer-events: none; }
 @media (hover: hover) and (pointer: fine) { .arrow { display: block; } }
-.more { display: inline-block; margin: 4px 0 14px; }
+.get { text-align: center; padding: 2px 0 8px; }
+.get .more { display: block; margin: 8px 0 10px; }
+.get .muted { margin-bottom: 12px; }
+/* Apple's official badge: shown unmodified, at least 40px tall, with clear space around it. */
+.badge { display: inline-block; line-height: 0; }
+.badge img { height: 54px; width: auto; }
