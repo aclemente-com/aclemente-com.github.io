@@ -3,6 +3,8 @@ import AppKit
 
 let dev = "/Users/aclemente/Developer/"
 let out = CommandLine.arguments[1]
+// Optional second argument: the headline (default "Two cozy puzzle games").
+let headline = CommandLine.arguments.count > 2 ? CommandLine.arguments[2] : "Two cozy puzzle games"
 let games: [(name: String, shot: String, icon: String)] = [
     ("Harbor Hoist", dev + "Harbor Hoist/AppStore/screenshots/01.png", dev + "aclemente-com/harborhoist/icon.png"),
     ("Gravel Haulers", dev + "GravelHaulers/AppStore/screenshots/01.png", dev + "aclemente-com/gravelhaulers/icon.png"),
@@ -39,7 +41,7 @@ let gradient = CGGradient(colorsSpace: CGColorSpace(name: CGColorSpace.sRGB),
 ctx.drawLinearGradient(gradient, start: CGPoint(x: 0, y: H), end: CGPoint(x: 0, y: 0), options: [])
 
 // Headline and subline.
-centered("Two cozy puzzle games", roundedFont(74, .black), ink, y: H - 140)
+centered(headline, roundedFont(74, .black), ink, y: H - 140)
 centered("Free on the App Store", roundedFont(38, .semibold), soft, y: H - 200)
 orange.setFill()
 NSBezierPath(roundedRect: NSRect(x: W / 2 - 55, y: H - 232, width: 110, height: 12), xRadius: 6, yRadius: 6).fill()
